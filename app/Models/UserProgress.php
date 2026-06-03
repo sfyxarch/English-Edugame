@@ -15,7 +15,8 @@ class UserProgress extends Model
         'user_id',
         'lesson_id',
         'is_completed',
-        'completed_at'
+        'completed_at',
+        'score'
     ];
 
     // Memastikan format tanggal dan boolean terbaca dengan benar

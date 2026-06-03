@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('question_text');
             $table->enum('type', ['multiple_choice', 'translation', 'listening']);
             $table->string('audio_path')->nullable();
+            $table->string('image_path')->nullable();
             $table->timestamps();
         });
     }

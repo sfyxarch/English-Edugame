@@ -26,4 +26,10 @@ class Lesson extends Model
     {
         return $this->hasMany(Question::class);
     }
+
+    // Relasi ke tabel UserProgress
+    public function progresses()
+    {
+        return $this->hasMany(UserProgress::class);
+    }
 }

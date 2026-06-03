@@ -12,7 +12,8 @@ class Question extends Model
         'lesson_id',
         'question_text',
         'type',
-        'audio_path'
+        'audio_path',
+        'image_path'
     ];
 
     // Relasi balik ke tabel lessons
