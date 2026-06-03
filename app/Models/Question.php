@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Question extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'lesson_id',
+        'question_text',
+        'type',
+        'audio_path'
+    ];
+
+    // Relasi balik ke tabel lessons
+    public function lesson()
+    {
+        return $this->belongsTo(Lesson::class);
+    }
+
+    // Relasi ke tabel question_options
+    public function options()
+    {
+        return $this->hasMany(QuestionOption::class);
+    }
+}
