@@ -1,52 +1,29 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+@extends('layouts.app')
 
-        <!-- Name -->
+@section('content')
+<div class="min-h-screen bg-[#FDFBF7]">
+    <nav class="flex justify-between items-center p-6 px-12">
+        <h1 class="text-3xl font-black text-[#5C5C8A]">EduFun!</h1>
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <a href="/login" class="text-blue-500 font-bold mr-6 hover:underline">Login</a>
+            <a href="/register" class="bg-blue-500 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-600 transition">Sign Up</a>
         </div>
+    </nav>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+    <header class="flex items-center justify-between px-12 py-10">
+        <div class="w-1/2">
+            <h2 class="text-5xl font-black text-[#5C5C8A] mb-4">Selamat datang di EduFun!</h2>
+            <p class="text-xl text-gray-600 mb-8">Belajar Bahasa Inggris Jadi Lebih Seru! Latihan kosakata, greeting, melengkapi kalimat, dan menyusun kalimat untuk siswa kelas 3 sampai 6 SD.</p>
+            
+            <a href="/login" class="block w-64 hover:scale-105 transition-transform">
+                <img src="{{ asset('images/mulai sekarang.png') }}" alt="Mulai Sekarang">
             </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
         </div>
-    </form>
-</x-guest-layout>
+        
+        <div class="w-1/2 flex justify-end">
+            <img src="{{ asset('images/1.png') }}" alt="Ilustrasi EduFun" class="w-4/5 h-auto">
+        </div>
+    </header>
+
+    </div>
+@endsection

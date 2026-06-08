@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+    .text-gradient-edufun {
+        background: linear-gradient(90deg, #6564ad, #d18eb0, #e6a761);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}

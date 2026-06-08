@@ -1,47 +1,38 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.app')
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+@section('content')
+<div class="min-h-screen flex items-center justify-center bg-[#FFF8EE] p-4">
+    <div class="bg-white rounded-[2rem] shadow-lg flex flex-col md:flex-row w-full max-w-4xl overflow-hidden min-h-[500px]">
+        
+        <div class="w-full md:w-1/2 bg-white flex items-center justify-center p-8">
+            <img src="{{ asset('images/login.png') }}" alt="Ilustrasi EduFun" class="max-w-full h-auto">
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+            <div class="text-center mb-6">
+                <h1 class="text-4xl font-black text-[#5C5C8A]">EduFun!</h1>
+                <p class="text-xl font-semibold text-[#66B3FF] mt-1">Login</p>
+            </div>
+            
+            <form action="/login" method="POST">
+                @csrf
+                <div class="mb-4">
+                    <input type="email" name="email" placeholder="Email" 
+                        class="w-full px-5 py-3 rounded-full border-2 border-[#A8D8FF] focus:border-[#66B3FF] outline-none transition placeholder-gray-400">
+                </div>
+                <div class="mb-6">
+                    <input type="password" name="password" placeholder="Kata Sandi" 
+                        class="w-full px-5 py-3 rounded-full border-2 border-[#A8D8FF] focus:border-[#66B3FF] outline-none transition placeholder-gray-400">
+                </div>
+                
+                <button type="submit" 
+                    class="w-full bg-[#66B3FF] text-white py-3 rounded-full font-bold text-lg hover:bg-[#58a0e8] transition shadow-md">
+                    Masuk
+                </button>
+            </form>
+            
+            <p>Belum punya akun? <a href="{{ route('register') }}" class="text-blue-600 font-bold">Daftar</a></p>
         </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    </div>
+</div>
+@endsection
