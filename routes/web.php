@@ -2,14 +2,15 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Api\QuizController;
+use App\Http\Controllers\Api\TopicController;
+use App\Http\Controllers\Api\LessonController;
+use App\Http\Controllers\Api\AnswerController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ResultController;
+use App\Http\Controllers\Api\LeaderboardController;
 
-use App\Models\Topic;
-use App\Models\Lesson;
-use App\Models\Question;
-use App\Models\QuestionOption;
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 
 
 /*
@@ -22,12 +23,9 @@ Route::get('/', function () {
     return view('auth.login'); // Mengarah ke file login.blade.php
 });
 
-
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
-
-
 
 /*
 |--------------------------------------------------------------------------
@@ -42,88 +40,32 @@ Route::get('/lesson/{id}', [QuizController::class, 'getLesson']);
 Route::post('/submit-score', [QuizController::class, 'submitScore'])
     ->middleware('auth');
 
-
-
 /*
 |--------------------------------------------------------------------------
-| TEST DATA
+| NEW API ROUTES
 |--------------------------------------------------------------------------
 */
 
-// Seed topic + lesson
-Route::get('/seed-test', function () {
+// Homepage - daftar topic
+Route::get('/topics', [TopicController::class, 'index']);
 
-    $topic = Topic::create([
-        'title' => 'Vocabulary',
-        'description' => 'Basic English Vocabulary',
-        'grade' => '3',
-        'icon_path' => 'vocab.png'
-    ]);
+// Lesson berdasarkan topic
+Route::get('/topics/{id}/lessons', [LessonController::class, 'byTopic']);
 
-    $lesson = Lesson::create([
-        'topic_id' => $topic->id,
-        'title' => 'Animals',
-        'order' => 1,
-        'xp_reward' => 10
-    ]);
+// Submit jawaban quiz
+Route::post('/answer', [AnswerController::class, 'submit'])
+    ->middleware('auth');
 
-    return response()->json([
-        'message' => 'Data inserted successfully',
-        'topic' => $topic,
-        'lesson' => $lesson
-    ]);
-});
-Route::view('/login', 'auth.login');
-Route::view('/register', 'auth.register');
+// Dashboard user
+Route::get('/dashboard-data', [DashboardController::class, 'index'])
+    ->middleware('auth');
 
-Route::get('/home', function () {
-    return view('home');
-});
+// Hasil quiz
+Route::get('/result/{lesson}', [ResultController::class, 'show'])
+    ->middleware('auth');
 
-
-
-// Seed question + options
-Route::get('/seed-question', function () {
-
-    $question = Question::create([
-        'lesson_id' => 1,
-        'question_text' => 'What animal is this?',
-        'type' => 'multiple_choice',
-        'audio_path' => null,
-        'image_path' => 'cat.png'
-    ]);
-
-    QuestionOption::create([
-        'question_id' => $question->id,
-        'option_text' => 'Cat',
-        'is_correct' => true
-    ]);
-
-    QuestionOption::create([
-        'question_id' => $question->id,
-        'option_text' => 'Dog',
-        'is_correct' => false
-    ]);
-
-    QuestionOption::create([
-        'question_id' => $question->id,
-        'option_text' => 'Bird',
-        'is_correct' => false
-    ]);
-
-    QuestionOption::create([
-        'question_id' => $question->id,
-        'option_text' => 'Fish',
-        'is_correct' => false
-    ]);
-
-    return response()->json([
-        'message' => 'Question inserted successfully',
-        'question' => $question
-    ]);
-});
-
-
+// Leaderboard
+Route::get('/leaderboard', [LeaderboardController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
