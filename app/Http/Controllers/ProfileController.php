@@ -13,11 +13,21 @@ class ProfileController extends Controller
 {
     /**
      * Display the user's profile form.
+     * Gabungkan semua logika di sini.
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', [
-            'user' => $request->user(),
+        $user = $request->user();
+        
+        return view('profile.profile', [
+            'user' => $user,
+            'scores' => [
+                // Pastikan kolom-kolom ini ada di tabel users Anda
+                'kelas3' => $user->score_kelas_3 ?? 0,
+                'kelas4' => $user->score_kelas_4 ?? 0,
+                'kelas5' => $user->score_kelas_5 ?? 0,
+                'kelas6' => $user->score_kelas_6 ?? 0,
+            ]
         ]);
     }
 

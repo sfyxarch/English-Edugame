@@ -30,7 +30,7 @@ Route::get('/dashboard', function () {
 
 /*
 |--------------------------------------------------------------------------
-| AUTH ROUTES (Registrasi manual)
+| AUTH ROUTES
 |--------------------------------------------------------------------------
 */
 Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
@@ -76,9 +76,20 @@ Route::get('/leaderboard', [LeaderboardController::class, 'index']);
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    // INI YANG BENAR: Panggil Controller, jangan pakai Closure
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+    
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Fitur edit profil (bawaan Laravel)
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+
+    Route::post('/submit-score', [App\Http\Controllers\Api\QuizController::class, 'submitScore'])->middleware('auth');
 });
 
 // Auth bawaan Laravel (Login, Logout, dll)

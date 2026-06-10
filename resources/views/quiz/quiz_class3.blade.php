@@ -74,13 +74,39 @@ function quizData() {
         levels: {
             1: [
                 {image: 'apple.png', answer: 'Apple', options: ['Apple', 'Lemon', 'Mango', 'Grape']},
+                {image: 'cherry.png', answer: 'Cherry', options: ['Plum', 'Berry', 'Apple', 'Cherry']},
+                {image: 'watermelon.png', answer: 'Watermelon', options: ['Melon', 'Watermelon', 'Pumpkin', 'Papaya']},
+                {image: 'grape.png', answer: 'Grape', options: ['Grape', 'Olive', 'Berry', 'Fig']},
+                {image: 'guava.png', answer: 'Guava', options: ['Mango', 'Pear', 'Guava', 'Peach']},
+                {image: 'mango.png', answer: 'Mango', options: ['Banana', 'Mango', 'Orange', 'Papaya']},
+                {image: 'papaya.png', answer: 'Papaya', options: ['Papaya', 'Melon', 'Mango', 'Guava']},
+                {image: 'orange.png', answer: 'Orange', options: ['Cherry', 'Lemon', 'Apple', 'Orange']},
+                {image: 'strawberry.png', answer: 'Strawberry', options: ['Grape', 'Cherry', 'Strawberry', 'Guava']},
+                {image: 'tomato.png', answer: 'Tomato', options: ['Tomato', 'Apple', 'Cherry', 'Orange']}
             ],
             2: [
                 {image: 'Cat.png', answer: 'Cat', options: ['Cat', 'Dog', 'Mouse', 'Bat']},
-                ],
+                {image: 'Orangutan.png', answer: 'Orangutan', options: ['Monkey', 'Orangutan', 'Gorilla', 'Chimpanzee']},
+                {image: 'Dog.png', answer: 'Dog', options: ['Cat', 'Goat', 'Sheep', 'Dog']},
+                {image: 'Chicken.png', answer: 'Chicken', options: ['Duck', 'Chicken', 'Goose', 'Turkey']},
+                {image: 'Duck.png', answer: 'Duck', options: ['Duck', 'Chicken', 'Bat', 'Sheep']},
+                {image: 'Goat.png', answer: 'Goat', options: ['Sheep', 'Goat', 'Buffalo', 'Cow']},
+                {image: 'Sheep.png', answer: 'Sheep', options: ['Goat', 'Dog', 'Mouse', 'Sheep']},
+                {image: 'Buffalo.png', answer: 'Buffalo', options: ['Cow', 'Buffalo', 'Goat', 'Sheep']},
+                {image: 'Mouse.png', answer: 'Mouse', options: ['Cat', 'Bat', 'Mouse', 'Dog']},
+                {image: 'Bat.png', answer: 'Bat', options: ['Bird', 'Bat', 'Mouse', 'Cat']}
+           ],
             3: [
                 {image: 'Red.png', question: 'What colour is it?', answer: 'Red', options: ['Red', 'Blue', 'Green', 'Yellow']},
-                 ],
+                {image: 'Blue.png', question: 'What colour is it?', answer: 'Blue', options: ['Red', 'Black', 'Green', 'Blue']},
+                {image: 'Brown.png', question: 'What colour is it?', answer: 'Brown', options: ['Brown', 'Blue', 'Green', 'Yellow']},
+                {image: 'Yellow.png', question: 'What colour is it?', answer: 'Yellow', options: ['Red', 'Blue', 'Green', 'Yellow']},
+                {image: 'Black.png', question: 'What colour is it?', answer: 'Black', options: ['Purple', 'Red', 'Black', 'Orange']},
+                {image: 'White.png', question: 'What colour is it?', answer: 'White', options: ['Black', 'White', 'Purple', 'Green']},
+                {image: 'Elephant.png', question: 'What colour is it?', answer: 'Grey', options: ['Black', 'White', 'Purple', 'Grey']},
+                {image: 'Grape.png', question: 'What colour is it?', answer: 'Purple', options: ['Black', 'White', 'Purple', 'Green']},
+                {image: 'Snake.png', question: 'What colour is it?', answer: 'Green', options: ['Green', 'White', 'Purple', 'Yellow']},
+                {image: 'Jackfruit.png', question: 'What colour is it?', answer: 'Yellow', options: ['Black', 'Yellow', 'Purple', 'Green']}],
             4: [
     {image: '5.png', question: 'How many Pineapples?', answer: 'Six', options: ['One', 'Six', 'Three', 'Four']},
     {image: '3.png', question: 'How many Watermelons?', answer: 'Four', options: ['Two', 'Three', 'Four', 'Five']},

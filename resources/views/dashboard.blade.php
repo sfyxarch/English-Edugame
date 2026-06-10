@@ -13,10 +13,12 @@
         <h1 class="text-3xl font-black text-[#5C5C8A]">EduFun!</h1>
         <div class="flex gap-4 items-center">
             @auth
-                <div class="border-2 border-[#5C5C8A] px-4 py-2 rounded-full flex items-center gap-2 bg-white shadow-sm">
-                    <span class="text-[#5C5C8A] font-bold">Halo {{ Auth::user()->name }}!</span>
-                    <img src="{{ asset('images/profile.png') }}" class="w-6 h-6 rounded-full" alt="user">
-                </div>
+               @auth
+    <a href="{{ route('profile') }}" class="border-2 border-[#5C5C8A] px-4 py-2 rounded-full flex items-center gap-2 bg-white shadow-sm hover:bg-gray-50 transition">
+        <span class="text-[#5C5C8A] font-bold">Halo {{ Auth::user()->name }}!</span>
+        <img src="{{ asset('images/profile.png') }}" class="w-6 h-6 rounded-full" alt="user">
+    </a>
+@endauth
             @else
                 <a href="{{ route('login') }}" class="text-[#5C5C8A] font-bold hover:text-blue-500">Login</a>
                 <a href="{{ route('register') }}" class="bg-[#66B3FF] text-white px-6 py-2 rounded-full font-bold hover:bg-[#58a0e8]">Sign Up</a>

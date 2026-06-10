@@ -3,41 +3,33 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Lesson;
-use App\Models\UserProgress;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuizController extends Controller
 {
-    public function getLesson($id)
-    {
-        $lesson = Lesson::with('questions.options')
-            ->findOrFail($id);
-
-        return response()->json($lesson);
-    }
-
     public function submitScore(Request $request)
     {
+        // Validasi input dari form kuis
         $request->validate([
-            'lesson_id' => 'required',
-            'score' => 'required|integer'
+            'kelas' => 'required|integer', // contoh: 3, 4, 5, atau 6
+            'skor'  => 'required|integer',
         ]);
 
-        UserProgress::updateOrCreate(
-            [
-                'user_id' => auth()->id(),
-                'lesson_id' => $request->lesson_id
-            ],
-            [
-                'score' => $request->score,
-                'is_completed' => true,
-                'completed_at' => now()
-            ]
-        );
+        $user = Auth::user();
+        $kelas = $request->input('kelas');
+        $skorBaru = $request->input('skor');
 
-        return response()->json([
-            'message' => 'Progress saved'
-        ]);
+        // Update skor ke kolom yang sesuai
+        // Pastikan kolom ini sudah ada di tabel users
+        $kolom = "score_kelas_" . $kelas;
+        
+        // Simpan hanya jika skor baru lebih besar dari yang lama (Opsional)
+        if ($skorBaru > $user->$kolom) {
+            $user->$kolom = $skorBaru;
+            $user->save();
+        }
+
+        return response()->json(['message' => 'Skor berhasil disimpan!']);
     }
 }
