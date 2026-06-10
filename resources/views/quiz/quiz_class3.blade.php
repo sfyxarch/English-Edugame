@@ -14,7 +14,7 @@
         </div>
 
         <div class="bg-white p-8 rounded-[2rem] shadow-lg border text-center">
-            <img :src="'/images/' + currentQuestion.image" class="w-40 mx-auto mb-6 object-contain">
+            <img :src="'/images/' + currentQuestion.image" class="w-72 mx-auto mb-8 object-contain">
             <h2 class="text-3xl font-bold mb-8" x-text="currentQuestion.question || 'What is this?'"></h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <template x-for="option in currentQuestion.options" :key="option">
@@ -74,51 +74,24 @@ function quizData() {
         levels: {
             1: [
                 {image: 'apple.png', answer: 'Apple', options: ['Apple', 'Lemon', 'Mango', 'Grape']},
-                {image: 'cherry.png', answer: 'Cherry', options: ['Plum', 'Berry', 'Apple', 'Cherry']},
-                {image: 'watermelon.png', answer: 'Watermelon', options: ['Melon', 'Watermelon', 'Pumpkin', 'Papaya']},
-                {image: 'grape.png', answer: 'Grape', options: ['Grape', 'Olive', 'Berry', 'Fig']},
-                {image: 'guava.png', answer: 'Guava', options: ['Mango', 'Pear', 'Guava', 'Peach']},
-                {image: 'mango.png', answer: 'Mango', options: ['Banana', 'Mango', 'Orange', 'Papaya']},
-                {image: 'papaya.png', answer: 'Papaya', options: ['Papaya', 'Melon', 'Mango', 'Guava']},
-                {image: 'orange.png', answer: 'Orange', options: ['Cherry', 'Lemon', 'Apple', 'Orange']},
-                {image: 'strawberry.png', answer: 'Strawberry', options: ['Grape', 'Cherry', 'Strawberry', 'Guava']},
-                {image: 'tomato.png', answer: 'Tomato', options: ['Tomato', 'Apple', 'Cherry', 'Orange']}
             ],
             2: [
                 {image: 'Cat.png', answer: 'Cat', options: ['Cat', 'Dog', 'Mouse', 'Bat']},
-                {image: 'Orangutan.png', answer: 'Orangutan', options: ['Monkey', 'Orangutan', 'Gorilla', 'Chimpanzee']},
-                {image: 'Dog.png', answer: 'Dog', options: ['Cat', 'Goat', 'Sheep', 'Dog']},
-                {image: 'Chicken.png', answer: 'Chicken', options: ['Duck', 'Chicken', 'Goose', 'Turkey']},
-                {image: 'Duck.png', answer: 'Duck', options: ['Duck', 'Chicken', 'Bat', 'Sheep']},
-                {image: 'Goat.png', answer: 'Goat', options: ['Sheep', 'Goat', 'Buffalo', 'Cow']},
-                {image: 'Sheep.png', answer: 'Sheep', options: ['Goat', 'Dog', 'Mouse', 'Sheep']},
-                {image: 'Buffalo.png', answer: 'Buffalo', options: ['Cow', 'Buffalo', 'Goat', 'Sheep']},
-                {image: 'Mouse.png', answer: 'Mouse', options: ['Cat', 'Bat', 'Mouse', 'Dog']},
-                {image: 'Bat.png', answer: 'Bat', options: ['Bird', 'Bat', 'Mouse', 'Cat']}
-            ],
+                ],
             3: [
                 {image: 'Red.png', question: 'What colour is it?', answer: 'Red', options: ['Red', 'Blue', 'Green', 'Yellow']},
-                {image: 'Blue.png', question: 'What colour is it?', answer: 'Blue', options: ['Red', 'Black', 'Green', 'Blue']},
-                {image: 'Brown.png', question: 'What colour is it?', answer: 'Brown', options: ['Brown', 'Blue', 'Green', 'Yellow']},
-                {image: 'Yellow.png', question: 'What colour is it?', answer: 'Yellow', options: ['Red', 'Blue', 'Green', 'Yellow']},
-                {image: 'Black.png', question: 'What colour is it?', answer: 'Black', options: ['Purple', 'Red', 'Black', 'Orange']},
-                {image: 'White.png', question: 'What colour is it?', answer: 'White', options: ['Black', 'White', 'Purple', 'Green']},
-                {image: 'Elephant.png', question: 'What colour is it?', answer: 'Grey', options: ['Black', 'White', 'Purple', 'Grey']},
-                {image: 'Grape.png', question: 'What colour is it?', answer: 'Purple', options: ['Black', 'White', 'Purple', 'Green']},
-                {image: 'Snake.png', question: 'What colour is it?', answer: 'Green', options: ['Green', 'White', 'Purple', 'Yellow']},
-                {image: 'Jackfruit.png', question: 'What colour is it?', answer: 'Yellow', options: ['Black', 'Yellow', 'Purple', 'Green']}
-            ],
+                 ],
             4: [
-    {image: '1_Apple.png', question: 'How many apples?', answer: 'One', options: ['One', 'Two', 'Three', 'Four']},
-    {image: '2_Tomatos.png', question: 'How many apples?', answer: 'Two', options: ['Two', 'Three', 'Four', 'Five']},
-    {image: '3_Strawberrys.png', question: 'How many apples?', answer: 'Three', options: ['Three', 'Four', 'Five', 'Six']},
-    {image: '4_Watermelons.png', question: 'How many apples?', answer: 'Four', options: ['Four', 'Five', 'Six', 'Seven']},
-    {image: '5_Starfruits.png', question: 'How many apples?', answer: 'Five', options: ['Five', 'Six', 'Seven', 'Eight']},
-    {image: '6_Pineapples.png', question: 'How many apples?', answer: 'Six', options: ['Six', 'Seven', 'Eight', 'Nine']},
-    {image: '7_Papayas.png', question: 'How many apples?', answer: 'Seven', options: ['Seven', 'Eight', 'Nine', 'Ten']},
-    {image: '8_Pears.png', question: 'How many apples?', answer: 'Eight', options: ['Eight', 'Nine', 'Ten', 'One']},
-    {image: '9_Melons.png', question: 'How many apples?', answer: 'Nine', options: ['Nine', 'Ten', 'One', 'Two']},
-    {image: '10_Mangos.png', question: 'How many apples?', answer: 'Ten', options: ['Ten', 'One', 'Two', 'Three']}
+    {image: '5.png', question: 'How many Pineapples?', answer: 'Six', options: ['One', 'Six', 'Three', 'Four']},
+    {image: '3.png', question: 'How many Watermelons?', answer: 'Four', options: ['Two', 'Three', 'Four', 'Five']},
+    {image: 'mangga1.png', question: 'How many Mangos?', answer: 'Ten', options: ['Ten', 'Four', 'Five', 'Six']},
+    {image: '7.png', question: 'How many Pears?', answer: 'Eight', options: ['Four', 'Five', 'Six', 'Eight']},
+    {image: '11.png', question: 'How many Strawberrys?', answer: 'Three', options: ['Five', 'Six', 'Seven', 'Three']},
+    {image: '4.png', question: 'How many Starfruits?', answer: 'Five', options: ['Five', 'Seven', 'Eight', 'Nine']},
+    {image: '6.png', question: 'How many Papayas?', answer: 'Seven', options: ['Nine', 'One', 'Seven', 'Ten']},
+    {image: '8.png', question: 'How many Melons?', answer: 'Nine', options: ['Eight', 'Nine', 'Ten', 'One']},
+    {image: 'Apple.png', question: 'How many apple?', answer: 'One', options: ['Nine', 'Ten', 'One', 'Two']},
+    {image: '22.png', question: 'How many Tomatos?', answer: 'Two', options: ['Ten', 'One', 'Two', 'Three']}
 ]
         },
         get currentQuestion() { return this.levels[this.currentLevel][this.currentIndex] },
