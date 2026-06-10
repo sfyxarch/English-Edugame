@@ -19,10 +19,21 @@
         </div>
         
         <div class="bg-white p-8 rounded-[2rem] shadow-lg border">
-            <h2 class="text-2xl font-bold mb-6 text-[#5C5C8A]">
-                <span x-text="(currentIndex + 1) + '.'"></span>
-                <span x-text="currentLevel == 1 ? ' Susun kata berikut:' : ' ' + currentQuestion.question"></span>
-            </h2>
+            <div class="flex items-center justify-between mb-6">
+
+        <h2 class="text-2xl font-bold text-[#5C5C8A]">
+            <span x-text="(currentIndex + 1) + '.'"></span>
+            <span x-text="currentLevel == 1 ? ' Susun kata berikut:' : ' ' + currentQuestion.question"></span>
+        </h2>
+
+        <button
+            x-show="currentLevel === 2"
+            @click="playQuestionSound()"
+            class="bg-blue-500 hover:bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg">
+            🔊
+        </button>
+
+    </div>
             
             <div x-show="currentLevel === 1" class="space-y-6">
                 <div id="bubble-container" class="flex flex-wrap gap-3 p-4 bg-gray-50 rounded-2xl border-2 border-dashed border-blue-200 min-h-[80px]">
@@ -75,9 +86,15 @@ function quizData() {
         showResult: false, showPopup: false, isCorrect: true, popupMessage: '', shuffledWords: [],
         levels: {
             1: [{answer: 'This is my book'}, {answer: 'She is my sister'}, {answer: 'I go to school'}, {answer: 'They play football'}, {answer: 'The ball is red'}, {answer: 'He is tall'}, {answer: 'My father is kind'}, {answer: 'The bag is blue'}, {answer: 'I wake up early'}, {answer: 'We study English'}],
-            2: [{question: 'When does the person wake up?', answer: '6 o\'clock', options: ['5 o\'clock', '6 o\'clock', '7 o\'clock', '8 o\'clock']}, {question: 'How does the person go to school?', answer: 'Bicycle', options: ['Bus', 'Bicycle', 'Car', 'Train']}, {question: 'I study English every day. Meaning?', answer: 'Saya belajar Bahasa Inggris setiap hari.', options: ['Saya belajar Bahasa Inggris setiap hari.', 'Saya bermain setiap hari.', 'Saya tidur setiap hari.', 'Saya makan setiap hari.']}, {question: 'When does the person eat breakfast?', answer: 'Morning', options: ['Morning', 'Afternoon', 'Evening', 'Night']}, {question: 'I ___ my homework after school.', answer: 'do', options: ['do', 'sleep', 'swim', 'sing']}, {question: 'I ___ to school every day.', answer: 'go', options: ['go', 'sleep', 'drink', 'eat']}, {question: 'What does the person do?', answer: 'Play football', options: ['Sleep', 'Study', 'Play football', 'Read']}, {question: 'What time does the person sleep?', answer: '9 o\'clock', options: ['7 o\'clock', '8 o\'clock', '9 o\'clock', '10 o\'clock']}, {question: 'Choose the correct sentence:', answer: 'I go to school.', options: ['I go to school.', 'School I go to.', 'Go school I.', 'I school go.']}, {question: 'What does the person read?', answer: 'Book', options: ['Newspaper', 'Magazine', 'Book', 'Letter']}]
+            2: [{question: 'When does the person wake up?', audio: '6_1.mp3', answer: '6 o\'clock', options: ['5 o\'clock', '6 o\'clock', '7 o\'clock', '8 o\'clock']}, {question: 'How does the person go to school?', audio: '6_2.mp3', answer: 'Bicycle', options: ['Bus', 'Bicycle', 'Car', 'Train']}, {question: 'I study English every day. Meaning?', audio: '6_3.mp3', answer: 'Saya belajar Bahasa Inggris setiap hari.', options: ['Saya belajar Bahasa Inggris setiap hari.', 'Saya bermain setiap hari.', 'Saya tidur setiap hari.', 'Saya makan setiap hari.']}, {question: 'When does the person eat breakfast?', audio: '6_4.mp3', answer: 'Morning', options: ['Morning', 'Afternoon', 'Evening', 'Night']}, {question: 'I ___ my homework after school.', audio: '6_5.mp3', answer: 'do', options: ['do', 'sleep', 'swim', 'sing']}, {question: 'I ___ to school every day.', audio: '6_6.mp3', answer: 'go', options: ['go', 'sleep', 'drink', 'eat']}, {question: 'What does the person do?', audio: '6_7.mp3', answer: 'Play football', options: ['Sleep', 'Study', 'Play football', 'Read']}, {question: 'What time does the person sleep?', audio: '6_8.mp3', answer: '9 o\'clock', options: ['7 o\'clock', '8 o\'clock', '9 o\'clock', '10 o\'clock']}, {question: 'Choose the correct sentence:', audio: '6_9.mp3', answer: 'I go to school.', options: ['I go to school.', 'School I go to.', 'Go school I.', 'I school go.']}, {question: 'What does the person read?', audio: '6_10.mp3', answer: 'Book', options: ['Newspaper', 'Magazine', 'Book', 'Letter']}]
         },
         get currentQuestion() { return this.levels[this.currentLevel][this.currentIndex] },
+        playQuestionSound() {
+            if(this.currentQuestion.audio) {
+                const audio = new Audio('/audio/' + this.currentQuestion.audio);
+                audio.play();
+            }
+        },
         init() { this.prepareLevel(); },
         prepareLevel() {
             if (this.currentLevel === 1) {
@@ -88,9 +105,20 @@ function quizData() {
         },
         triggerPopup(correct) {
             this.isCorrect = correct;
-            this.popupMessage = correct ? "Yeay!! Benar +10" : "Salah! -10";
+            this.popupMessage = correct
+                ? "Yeay!! Benar +10"
+                : "Salah! -10";
+            if(correct) {
+                const correctAudio = new Audio('/audio/correct.mp3');
+                correctAudio.play();
+            } else {
+                const wrongAudio = new Audio('/audio/wrong.wav');
+                wrongAudio.play();
+            }
             this.showPopup = true;
-            setTimeout(() => { this.showPopup = false; }, 1500);
+            setTimeout(() => {
+                this.showPopup = false;
+            }, 1500);
         },
         checkSortedSentence() {
     let user = Array.from(document.querySelectorAll('.bubble span')).map(el => el.innerText).join(' ');
@@ -104,6 +132,12 @@ function quizData() {
             // SEBELUMNYA: Langsung pindah ke level 2
             // SEKARANG: Munculkan hasil dulu!
             this.showResult = true; 
+            const applauseAudio = new Audio('/audio/tepuk_tangan.mp3');
+            applauseAudio.play();
+            setTimeout(() => {
+                applauseAudio.pause();
+                applauseAudio.currentTime = 0;
+            }, 5000);
         }
     } else {
         this.lives--; this.triggerPopup(false);
@@ -116,8 +150,17 @@ function quizData() {
             } else {
                 this.wrongCount++; this.lives--; this.triggerPopup(false);
             }
-            if (this.currentIndex < 9) this.currentIndex++;
-            else this.showResult = true;
+            if (this.currentIndex < 9) {
+                this.currentIndex++;
+            } else {
+                this.showResult = true;
+                const applauseAudio = new Audio('/audio/tepuk_tangan.mp3');
+                applauseAudio.play();
+                setTimeout(() => {
+                    applauseAudio.pause();
+                    applauseAudio.currentTime = 0;
+                }, 5000);
+            }
             if(this.lives === 0) this.showResult = true;
         },
         nextLevel() { 

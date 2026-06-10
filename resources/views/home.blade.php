@@ -6,8 +6,15 @@
     <nav class="flex justify-between items-center p-6 px-12">
         <h1 class="text-3xl font-black text-[#5C5C8A]">EduFun!</h1>
         <div class="flex gap-4">
-            <a href="{{ route('login') }}" class="text-[#5C5C8A] font-bold hover:text-blue-500">Login</a>
-            <a href="{{ route('register') }}" class="bg-[#66B3FF] text-white px-6 py-2 rounded-full font-bold hover:bg-[#58a0e8]">Sign Up</a>
+            <a href="{{ route('login') }}"
+   class="border border-transparent px-6 py-2 text-[#5C5C8A] font-bold hover:text-blue-500">
+    Login
+</a>
+
+<a href="{{ route('register') }}"
+   class="bg-[#66B3FF] text-white px-6 py-2 rounded-full font-bold hover:bg-[#58a0e8]">
+    Sign Up
+</a>
         </div>
     </nav>
 

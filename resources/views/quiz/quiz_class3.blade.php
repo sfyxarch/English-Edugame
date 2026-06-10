@@ -84,40 +84,40 @@ function quizData() {
         popupMessage: '',
         levels: {
             1: [
-                {image: 'apple.png', answer: 'Apple', options: ['Apple', 'Lemon', 'Mango', 'Grape']},
-                {image: 'cherry.png', answer: 'Cherry', options: ['Plum', 'Berry', 'Apple', 'Cherry']},
-                {image: 'watermelon.png', answer: 'Watermelon', options: ['Melon', 'Watermelon', 'Pumpkin', 'Papaya']},
-                {image: 'grape.png', answer: 'Grape', options: ['Grape', 'Olive', 'Berry', 'Fig']},
-                {image: 'guava.png', answer: 'Guava', options: ['Mango', 'Pear', 'Guava', 'Peach']},
-                {image: 'mango.png', answer: 'Mango', options: ['Banana', 'Mango', 'Orange', 'Papaya']},
-                {image: 'papaya.png', answer: 'Papaya', options: ['Papaya', 'Melon', 'Mango', 'Guava']},
-                {image: 'orange.png', answer: 'Orange', options: ['Cherry', 'Lemon', 'Apple', 'Orange']},
-                {image: 'strawberry.png', answer: 'Strawberry', options: ['Grape', 'Cherry', 'Strawberry', 'Guava']},
-                {image: 'tomato.png', answer: 'Tomato', options: ['Tomato', 'Apple', 'Cherry', 'Orange']}
+                {image: 'apple.png', audio: 'Apple.mp3', answer: 'Apple', options: ['Apple', 'Lemon', 'Mango', 'Grape']},
+                {image: 'cherry.png', audio: 'Cherry.mp3', answer: 'Cherry', options: ['Plum', 'Berry', 'Apple', 'Cherry']},
+                {image: 'watermelon.png', audio: 'Watermelon.mp3', answer: 'Watermelon', options: ['Melon', 'Watermelon', 'Pumpkin', 'Papaya']},
+                {image: 'grape.png', audio: 'Grape.mp3', answer: 'Grape', options: ['Grape', 'Olive', 'Berry', 'Fig']},
+                {image: 'guava.png', audio: 'Guava.mp3', answer: 'Guava', options: ['Mango', 'Pear', 'Guava', 'Peach']},
+                {image: 'mango.png', audio: 'Mango.mp3', answer: 'Mango', options: ['Banana', 'Mango', 'Orange', 'Papaya']},
+                {image: 'papaya.png', audio: 'Papaya.mp3', answer: 'Papaya', options: ['Papaya', 'Melon', 'Mango', 'Guava']},
+                {image: 'orange.png', audio: 'Orange.mp3', answer: 'Orange', options: ['Cherry', 'Lemon', 'Apple', 'Orange']},
+                {image: 'strawberry.png', audio: 'Strawberry.mp3', answer: 'Strawberry', options: ['Grape', 'Cherry', 'Strawberry', 'Guava']},
+                {image: 'tomato.png', audio: 'Tomato.mp3', answer: 'Tomato', options: ['Tomato', 'Apple', 'Cherry', 'Orange']}
             ],
             2: [
-                {image: 'Cat.png', answer: 'Cat', options: ['Cat', 'Dog', 'Mouse', 'Bat']},
-                {image: 'Orangutan.png', answer: 'Orangutan', options: ['Monkey', 'Orangutan', 'Gorilla', 'Chimpanzee']},
-                {image: 'Dog.png', answer: 'Dog', options: ['Cat', 'Goat', 'Sheep', 'Dog']},
-                {image: 'Chicken.png', answer: 'Chicken', options: ['Duck', 'Chicken', 'Goose', 'Turkey']},
-                {image: 'Duck.png', answer: 'Duck', options: ['Duck', 'Chicken', 'Bat', 'Sheep']},
-                {image: 'Goat.png', answer: 'Goat', options: ['Sheep', 'Goat', 'Buffalo', 'Cow']},
-                {image: 'Sheep.png', answer: 'Sheep', options: ['Goat', 'Dog', 'Mouse', 'Sheep']},
-                {image: 'Buffalo.png', answer: 'Buffalo', options: ['Cow', 'Buffalo', 'Goat', 'Sheep']},
-                {image: 'Mouse.png', answer: 'Mouse', options: ['Cat', 'Bat', 'Mouse', 'Dog']},
-                {image: 'Bat.png', answer: 'Bat', options: ['Bird', 'Bat', 'Mouse', 'Cat']}
+                {image: 'Cat.png', audio: 'Cat.mp3', answer: 'Cat', options: ['Cat', 'Dog', 'Mouse', 'Bat']},
+                {image: 'Orangutan.png', audio: 'Orangutan.mp3', answer: 'Orangutan', options: ['Monkey', 'Orangutan', 'Gorilla', 'Chimpanzee']},
+                {image: 'Dog.png', audio: 'Dog.mp3', answer: 'Dog', options: ['Cat', 'Goat', 'Sheep', 'Dog']},
+                {image: 'Chicken.png', audio: 'Chicken.mp3', answer: 'Chicken', options: ['Duck', 'Chicken', 'Goose', 'Turkey']},
+                {image: 'Duck.png', audio: 'Duck.mp3', answer: 'Duck', options: ['Duck', 'Chicken', 'Bat', 'Sheep']},
+                {image: 'Goat.png', audio: 'Goat.mp3', answer: 'Goat', options: ['Sheep', 'Goat', 'Buffalo', 'Cow']},
+                {image: 'Sheep.png', audio: 'Sheep.mp3', answer: 'Sheep', options: ['Goat', 'Dog', 'Mouse', 'Sheep']},
+                {image: 'Buffalo.png', audio: 'Buffalo.mp3', answer: 'Buffalo', options: ['Cow', 'Buffalo', 'Goat', 'Sheep']},
+                {image: 'Mouse.png', audio: 'Mouse.mp3', answer: 'Mouse', options: ['Cat', 'Bat', 'Mouse', 'Dog']},
+                {image: 'Bat.png', audio: 'Bat.mp3', answer: 'Bat', options: ['Bird', 'Bat', 'Mouse', 'Cat']}
            ],
             3: [
-                {image: 'Red.png', question: 'What colour is it?', answer: 'Red', options: ['Red', 'Blue', 'Green', 'Yellow']},
-                {image: 'Blue.png', question: 'What colour is it?', answer: 'Blue', options: ['Red', 'Black', 'Green', 'Blue']},
-                {image: 'Brown.png', question: 'What colour is it?', answer: 'Brown', options: ['Brown', 'Blue', 'Green', 'Yellow']},
-                {image: 'Yellow.png', question: 'What colour is it?', answer: 'Yellow', options: ['Red', 'Blue', 'Green', 'Yellow']},
-                {image: 'Black.png', question: 'What colour is it?', answer: 'Black', options: ['Purple', 'Red', 'Black', 'Orange']},
-                {image: 'White.png', question: 'What colour is it?', answer: 'White', options: ['Black', 'White', 'Purple', 'Green']},
-                {image: 'Elephant.png', question: 'What colour is it?', answer: 'Grey', options: ['Black', 'White', 'Purple', 'Grey']},
-                {image: 'Grape.png', question: 'What colour is it?', answer: 'Purple', options: ['Black', 'White', 'Purple', 'Green']},
-                {image: 'Snake.png', question: 'What colour is it?', answer: 'Green', options: ['Green', 'White', 'Purple', 'Yellow']},
-                {image: 'Jackfruit.png', question: 'What colour is it?', answer: 'Yellow', options: ['Black', 'Yellow', 'Purple', 'Green']},
+                {image: 'Red.png', audio: 'Red.mp3', question: 'What colour is it?', answer: 'Red', options: ['Red', 'Blue', 'Green', 'Yellow']},
+                {image: 'Blue.png', audio: 'Blue.mp3', question: 'What colour is it?', answer: 'Blue', options: ['Red', 'Black', 'Green', 'Blue']},
+                {image: 'Brown.png', audio: 'Brown.mp3', question: 'What colour is it?', answer: 'Brown', options: ['Brown', 'Blue', 'Green', 'Yellow']},
+                {image: 'Yellow.png', audio: 'Yellow.mp3', question: 'What colour is it?', answer: 'Yellow', options: ['Red', 'Blue', 'Green', 'Yellow']},
+                {image: 'Black.png', audio: 'Black.mp3', question: 'What colour is it?', answer: 'Black', options: ['Purple', 'Red', 'Black', 'Orange']},
+                {image: 'White.png', audio: 'White.mp3', question: 'What colour is it?', answer: 'White', options: ['Black', 'White', 'Purple', 'Green']},
+                {image: 'Elephant.png', audio: 'grey.mp3', question: 'What colour is it?', answer: 'Grey', options: ['Black', 'White', 'Purple', 'Grey']},
+                {image: 'Grape.png', audio: 'purple.mp3', question: 'What colour is it?', answer: 'Purple', options: ['Black', 'White', 'Purple', 'Green']},
+                {image: 'Snake.png', audio: 'green.mp3', question: 'What colour is it?', answer: 'Green', options: ['Green', 'White', 'Purple', 'Yellow']},
+                {image: 'Jackfruit.png', audio: 'Yellow.mp3', question: 'What colour is it?', answer: 'Yellow', options: ['Black', 'Yellow', 'Purple', 'Green']},
                 {image: 'apple.png', audio: 'Apple.mp3', answer: 'Apple', options: ['Apple', 'Lemon', 'Mango', 'Grape']}
             ],
             4: [
@@ -136,6 +136,7 @@ function quizData() {
         get currentQuestion() { return this.levels[this.currentLevel][this.currentIndex] },
 
         playObjectSound() {
+            console.log(this.currentQuestion.audio);
 
             if(this.currentQuestion.audio) {
 
@@ -192,18 +193,16 @@ function quizData() {
 
                     this.showResult = true;
 
-                    if(this.currentLevel === 4) {
+                    // suara tepuk tangan ketika hasil akhir muncul
+                    const applauseAudio = new Audio('/audio/tepuk_tangan.mp3');
 
-                        const applauseAudio = new Audio('/audio/tepuk_tangan.mp3');
+                    applauseAudio.play();
 
-                        applauseAudio.play();
-
-                        setTimeout(() => {
-                            applauseAudio.pause();
-                            applauseAudio.currentTime = 0;
-                        }, 5000);
-                    }
-                }
+                    setTimeout(() => {
+                        applauseAudio.pause();
+                        applauseAudio.currentTime = 0;
+                    }, 5000);
+                                        }
 
             }, 2000);
         },

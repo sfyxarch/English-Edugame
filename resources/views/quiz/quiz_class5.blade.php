@@ -19,8 +19,17 @@
         </div>
 
         <div class="bg-white p-8 rounded-[2rem] shadow-lg border">
-            <h2 class="text-3xl font-bold mb-8 text-[#5C5C8A]" x-text="(currentIndex + 1) + '. ' + currentQuestion.question"></h2>
-            
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-[#5C5C8A]"
+                    x-text="(currentIndex + 1) + '. ' + currentQuestion.question">
+                </h2>
+                <button
+                    x-show="currentQuestion.audio"
+                    @click="playObjectSound()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg">
+                    🔊
+                </button>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <template x-for="option in currentQuestion.options" :key="option">
                     <button @click="handleAnswer(option)" 
@@ -82,35 +91,86 @@ function quizData() {
             {question: 'I go to ___ every morning.', answer: 'school', options: ['school', 'market', 'hospital', 'zoo']},
             {question: 'My father ___ a teacher.', answer: 'is', options: ['am', 'are', 'is', 'be']},
             {question: 'She ___ English every day.', answer: 'studies', options: ['study', 'studies', 'studying', 'studied']},
-            {question: 'My hobby is reading books. What is the hobby?', answer: 'Reading books', options: ['Swimming', 'Singing', 'Reading books', 'Dancing']},
-            {question: 'I study English at school.', answer: 'Studies English', options: ['Plays football', 'Studies English', 'Eats lunch', 'Sleeps']},
+            {question: 'What is the hobby?', audio: '561.mp3', answer: 'Reading books', options: ['Swimming', 'Singing', 'Reading books', 'Dancing']},
+            {question: 'What does the person do?', audio: '571.mp3', answer: 'Studies English', options: ['Plays football', 'Studies English', 'Eats lunch', 'Sleeps']},
             {question: 'What day comes after Monday?', answer: 'Tuesday', options: ['Sunday', 'Wednesday', 'Tuesday', 'Friday']},
             {question: 'How many days are there in a week?', answer: 'Seven', options: ['Five', 'Six', 'Seven', 'Eight']},
-            {question: 'I am ten years old.', answer: 'Ten years old', options: ['Eight years old', 'Nine years old', 'Ten years old', 'Eleven years old']}
+            {question: 'How old is the person?', audio: '5101.mp3', answer: 'Ten years old', options: ['Eight years old', 'Nine years old', 'Ten years old', 'Eleven years old']}
         ],
-        get currentQuestion() { return this.questions[this.currentIndex] },
-        handleAnswer(choice) {
-            this.isCorrect = (choice === this.currentQuestion.answer);
-            this.popupMessage = this.isCorrect ? "Yeay!! Benar +10" : "Salah! -10";
-            
-            if(this.isCorrect) {
-                this.score += 10;
-                this.correctCount++;
-            } else {
-                this.wrongCount++;
-                if(this.lives > 0) this.lives--;
-            }
-            
-            this.showPopup = true;
+get currentQuestion() {
+    return this.questions[this.currentIndex];
+},
+
+playObjectSound() {
+
+    console.log(this.currentQuestion.audio);
+
+    if (this.currentQuestion.audio) {
+
+        const audio = new Audio('/audio/' + this.currentQuestion.audio);
+
+        audio.play();
+    }
+
+},
+
+handleAnswer(choice) {
+
+    this.isCorrect = (choice === this.currentQuestion.answer);
+
+    this.popupMessage = this.isCorrect
+        ? "Yeay!! Kamu benar +10 Score"
+        : "Kamu salah! -10 Score";
+
+    if (this.isCorrect) {
+
+        this.score += 10;
+        this.correctCount++;
+
+        const correctAudio = new Audio('/audio/correct.mp3');
+
+        correctAudio.play();
+
+    } else {
+
+        this.wrongCount++;
+
+        if (this.lives > 0) {
+            this.lives--;
+        }
+
+        const wrongAudio = new Audio('/audio/wrong.wav');
+
+        wrongAudio.play();
+    }
+
+    this.showPopup = true;
+
+    setTimeout(() => {
+
+        this.showPopup = false;
+
+        if (this.currentIndex < this.questions.length - 1) {
+
+            this.currentIndex++;
+
+        } else {
+
+            this.showResult = true;
+
+            // suara tepuk tangan saat quiz selesai
+            const applauseAudio = new Audio('/audio/tepuk_tangan.mp3');
+
+            applauseAudio.play();
+
             setTimeout(() => {
-                this.showPopup = false;
-                if(this.currentIndex < this.questions.length - 1) {
-                    this.currentIndex++;
-                } else {
-                    this.showResult = true;
-                }
-            }, 2000);
-        },
+                applauseAudio.pause();
+                applauseAudio.currentTime = 0;
+            }, 5000);
+        }
+
+    }, 2000);
+},
         restartLevel() { 
             this.currentIndex = 0; 
             this.score = 0; 

@@ -25,7 +25,19 @@
                 <p class="mt-2 text-gray-500 italic">Klik ikon untuk mendengar suara</p>
             </div>
             
-            <img x-show="currentLevel !== 4" :src="'/images/' + currentQuestion.image" class="w-40 mx-auto mb-6 object-contain">
+            <div x-show="currentLevel !== 4"
+     class="relative flex justify-center mb-6">
+
+    <img :src="'/images/' + currentQuestion.image"
+         class="w-40 object-contain">
+
+    <button
+        @click="playObjectSound()"
+        class="absolute top-0 right-0 bg-blue-500 hover:bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg">
+        🔊
+    </button>
+
+</div>
             
             <h2 class="text-3xl font-bold mb-8" x-text="currentLevel === 4 ? 'What do you hear?' : 'What is this?'"></h2>
             
@@ -69,65 +81,125 @@ function quizData() {
         showResult: false, showPopup: false, isCorrect: true, popupMessage: '',
         levels: {
             1: [ 
-                {image: 'Book.png', answer: 'Book', options: ['Book', 'Pen', 'Bag', 'Ruler']},
-                {image: 'Pencil.png', answer: 'Pencil', options: ['Pen', 'Pencil', 'Eraser', 'Glue']},
-                {image: 'Pen.png', answer: 'Pen', options: ['Pen', 'Pencil', 'Book', 'Bag']},
-                {image: 'Eraser.png', answer: 'Eraser', options: ['Table', 'Ruler', 'Chair', 'Eraser']},
-                {image: 'Bag.png', answer: 'Bag', options: ['Bag', 'Scissors', 'Glue', 'Book']},
-                {image: '71.png', answer: 'Ruler', options: ['Pen', 'Pencil', 'Ruler', 'Eraser']},
-                {image: 'Chair.png', answer: 'Chair', options: ['Table', 'Chair', 'Bag', 'Book']},
-                {image: 'Table.png', answer: 'Table', options: ['Chair', 'Glue', 'Scissors', 'Table']},
-                {image: 'Scissors.png', answer: 'Scissors', options: ['Scissors', 'Ruler', 'Pen', 'Book']},
-                {image: 'Glue.png', answer: 'Glue', options: ['Table', 'Eraser', 'Glue', 'Pencil']}
+                {image: 'Book.png', audio: 'Book.mp3', answer: 'Book', options: ['Book', 'Pen', 'Bag', 'Ruler']},
+                {image: 'Pencil.png', audio: 'Pencil.mp3', answer: 'Pencil', options: ['Pen', 'Pencil', 'Eraser', 'Glue']},
+                {image: 'Pen.png', audio: 'Pen.mp3', answer: 'Pen', options: ['Pen', 'Pencil', 'Book', 'Bag']},
+                {image: 'Eraser.png', audio: 'Eraser.mp3', answer: 'Eraser', options: ['Table', 'Ruler', 'Chair', 'Eraser']},
+                {image: 'Bag.png', audio: 'Bag.mp3', answer: 'Bag', options: ['Bag', 'Scissors', 'Glue', 'Book']},
+                {image: '71.png', audio: 'Ruler.mp3', answer: 'Ruler', options: ['Pen', 'Pencil', 'Ruler', 'Eraser']},
+                {image: 'Chair.png', audio: 'Chair.mp3', answer: 'Chair', options: ['Table', 'Chair', 'Bag', 'Book']},
+                {image: 'Table.png', audio: 'Teble.mp3', answer: 'Table', options: ['Chair', 'Glue', 'Scissors', 'Table']},
+                {image: 'Scissors.png', audio: 'Scissors.mp3', answer: 'Scissors', options: ['Scissors', 'Ruler', 'Pen', 'Book']},
+                {image: 'Glue.png', audio: 'Glue.mp3', answer: 'Glue', options: ['Table', 'Eraser', 'Glue', 'Pencil']}
             ],
             2: [ 
-                {image: 'Father.png', answer: 'Father', options: ['Father', 'Mother', 'Brother', 'Uncle']},
-                {image: 'Mother.png', answer: 'Mother', options: ['Father', 'Mother', 'Sister', 'Aunty']},
-                {image: 'Brother.png', answer: 'Brother', options: ['Brother', 'Grandfather', 'Son', 'Daughter']},
-                {image: 'Grandmother.png', answer: 'Grandmother', options: ['Sister', 'Mother', 'Grandmother', 'Aunty']},
-                {image: 'Grandfather.png', answer: 'Grandfather', options: ['Grandfather', 'Father', 'Brother', 'Uncle']},
-                {image: 'Sister.png', answer: 'Sister', options: ['Son', 'Mother', 'Aunty', 'Sister']},
-                {image: 'Uncle.png', answer: 'Uncle', options: ['Grandfather', 'Uncle', 'Brother', 'Son']},
-                {image: 'Aunty.png', answer: 'Aunty', options: ['Aunty', 'Sister', 'Mother', 'Daughter']},
-                {image: 'Daughter.png', answer: 'Daughter', options: ['Aunty', 'Sister', 'Mother', 'Daughter']},
-                {image: 'Son.png', answer: 'Son', options: ['Son', 'Brother', 'Father', 'Uncle']}
+                {image: 'Father.png', audio: 'Father.mp3', answer: 'Father', options: ['Father', 'Mother', 'Brother', 'Uncle']},
+                {image: 'Mother.png', audio: 'Mother.mp3', answer: 'Mother', options: ['Father', 'Mother', 'Sister', 'Aunty']},
+                {image: 'Brother.png', audio: 'Brother.mp3', answer: 'Brother', options: ['Brother', 'Grandfather', 'Son', 'Daughter']},
+                {image: 'Grandmother.png', audio: 'Grandmother.mp3', answer: 'Grandmother', options: ['Sister', 'Mother', 'Grandmother', 'Aunty']},
+                {image: 'Grandfather.png', audio: 'Grandfather.mp3', answer: 'Grandfather', options: ['Grandfather', 'Father', 'Brother', 'Uncle']},
+                {image: 'Sister.png', audio: 'Sister.mp3', answer: 'Sister', options: ['Son', 'Mother', 'Aunty', 'Sister']},
+                {image: 'Uncle.png', audio: 'Uncle.mp3', answer: 'Uncle', options: ['Grandfather', 'Uncle', 'Brother', 'Son']},
+                {image: 'Aunty.png', audio: 'Aunty.mp3', answer: 'Aunty', options: ['Aunty', 'Sister', 'Mother', 'Daughter']},
+                {image: 'Daughter.png', audio: 'Daughter.mp3', answer: 'Daughter', options: ['Aunty', 'Sister', 'Mother', 'Daughter']},
+                {image: 'Son.png', audio: 'Son.mp3', answer: 'Son', options: ['Son', 'Brother', 'Father', 'Uncle']}
             ],
             3: [ 
-                {image: 'Head.png', answer: 'Head', options: ['Head', 'Eyes', 'Nose', 'Mouth']},
-                {image: 'Eyes.png', answer: 'Eyes', options: ['Hand', 'Eyes', 'Hair', 'Ear']},
-                {image: 'Nose.png', answer: 'Nose', options: ['Nose', 'Mouth', 'Finger', 'Leg']},
-                {image: 'Mouth.png', answer: 'Mouth', options: ['Head', 'Nail', 'Mouth', 'Eyes']},
-                {image: 'Hand.png', answer: 'Hand', options: ['Hand', 'Finger', 'Leg', 'Nail']},
-                {image: 'Hair.png', answer: 'Hair', options: ['Eyes', 'Head', 'Ear', 'Hair']},
-                {image: 'Ear.png', answer: 'Ear', options: ['Mouth', 'Eyes', 'Ear', 'Hand']},
-                {image: 'eyebrow1.png', answer: 'Eyebrow', options: ['Finger', 'Hand', 'Eyebrow', 'Leg']},
-                {image: 'Leg.png', answer: 'Leg', options: ['Hand', 'Nail', 'Head', 'Leg']},
-                {image: 'nails.png', answer: 'Nail', options: ['Nail', 'Finger', 'Mouth', 'Eyes']}
+                {image: 'Head.png', audio: 'Head.mp3', answer: 'Head', options: ['Head', 'Eyes', 'Nose', 'Mouth']},
+                {image: 'Eyes.png', audio: 'Eyes.mp3', answer: 'Eyes', options: ['Hand', 'Eyes', 'Hair', 'Ear']},
+                {image: 'Nose.png', audio: 'Nose.mp3', answer: 'Nose', options: ['Nose', 'Mouth', 'Finger', 'Leg']},
+                {image: 'Mouth.png', audio: 'Mouth.mp3', answer: 'Mouth', options: ['Head', 'Nail', 'Mouth', 'Eyes']},
+                {image: 'Hand.png', audio: 'Hand.mp3', answer: 'Hand', options: ['Hand', 'Finger', 'Leg', 'Nail']},
+                {image: 'Hair.png', audio: 'Hair.mp3', answer: 'Hair', options: ['Eyes', 'Head', 'Ear', 'Hair']},
+                {image: 'Ear.png', audio: 'Ear.mp3', answer: 'Ear', options: ['Mouth', 'Eyes', 'Ear', 'Hand']},
+                {image: 'eyebrow1.png', audio: 'eyebrow.mp3', answer: 'Eyebrow', options: ['Finger', 'Hand', 'Eyebrow', 'Leg']},
+                {image: 'Leg.png', audio: 'Leg.mp3', answer: 'Leg', options: ['Hand', 'Nail', 'Head', 'Leg']},
+                {image: 'nails.png', audio: 'nail.mp3', answer: 'Nail', options: ['Nail', 'Finger', 'Mouth', 'Eyes']}
             ],
             4: [ 
-                {audio: 'greeting1.mp3', answer: 'Good Morning', options: ['Good Night', 'Good Morning', 'Goodbye', 'Thank You']},
-                {audio: 'greeting2.mp3', answer: 'Good Night', options: ['Good Morning', 'Goodbye', 'Thank You', 'Good Night']},
-                {audio: 'greeting3.mp3', answer: 'Thank You', options: ['Goodbye', 'Thank You', 'Good Night', 'Hello']},
-                {audio: 'greeting4.mp3', answer: 'You\'re Welcome', options: ['Goodbye', 'Sorry', 'You\'re Welcome', 'Good Morning']},
-                {audio: 'greeting5.mp3', answer: 'Hello', options: ['Hello', 'Goodbye', 'Thank You', 'Good Night']},
-                {audio: 'greeting6.mp3', answer: 'Terima kasih', options: ['Maaf', 'Terima kasih', 'Selamat pagi', 'Sampai jumpa']},
-                {audio: 'greeting7.mp3', answer: 'Selamat pagi', options: ['Selamat siang', 'Selamat malam', 'Selamat pagi', 'Sampai jumpa']},
-                {audio: 'greeting8.mp3', answer: 'Apa kabar?', options: ['Siapa namamu?', 'Berapa umurmu?', 'Apa kabar?', 'Di mana rumahmu?']},
-                {audio: 'greeting9.mp3', answer: 'Sampai jumpa', options: ['Halo', 'Sampai jumpa', 'Terima kasih', 'Maaf']},
-                {audio: 'greeting10.mp3', answer: 'Siapa namamu?', options: ['Berapa umurmu?', 'Di mana rumahmu?', 'Apa hobimu?', 'Siapa namamu?']}
+                {audio: 'Good_morning.mp3', answer: 'Good Morning', options: ['Good Night', 'Good Morning', 'Goodbye', 'Thank You']},
+                {audio: 'Good_night.mp3', answer: 'Good Night', options: ['Good Morning', 'Goodbye', 'Thank You', 'Good Night']},
+                {audio: 'Thank_you.mp3', answer: 'Thank You', options: ['Goodbye', 'Thank You', 'Good Night', 'Hello']},
+                {audio: 'Youre_welcome.mp3', answer: 'You\'re Welcome', options: ['Goodbye', 'Sorry', 'You\'re Welcome', 'Good Morning']},
+                {audio: 'hello.mp3', answer: 'Hello', options: ['Hello', 'Goodbye', 'Thank You', 'Good Night']},
+                {audio: 'Thank_you.mp3', answer: 'Terima kasih', options: ['Maaf', 'Terima kasih', 'Selamat pagi', 'Sampai jumpa']},
+                {audio: 'Good_morning.mp3', answer: 'Selamat pagi', options: ['Selamat siang', 'Selamat malam', 'Selamat pagi', 'Sampai jumpa']},
+                {audio: 'How_are_you.mp3', answer: 'Apa kabar?', options: ['Siapa namamu?', 'Berapa umurmu?', 'Apa kabar?', 'Di mana rumahmu?']},
+                {audio: 'Good_bye.mp3', answer: 'Sampai jumpa', options: ['Halo', 'Sampai jumpa', 'Terima kasih', 'Maaf']},
+                {audio: 'What_is_your_name.mp3', answer: 'Siapa namamu?', options: ['Berapa umurmu?', 'Di mana rumahmu?', 'Apa hobimu?', 'Siapa namamu?']}
             ]
         },
         get currentQuestion() { return this.levels[this.currentLevel][this.currentIndex] },
+
+        playObjectSound() {
+            console.log(this.currentQuestion.audio);
+
+            if(this.currentQuestion.audio) {
+
+                const audio = new Audio('/audio/' + this.currentQuestion.audio);
+
+                audio.play();
+            }
+
+        },
+
         handleAnswer(choice) {
+
             this.isCorrect = (choice === this.currentQuestion.answer);
-            this.popupMessage = this.isCorrect ? "Yeay!! Kamu benar +10 Score" : "Kamu salah! -10 Score";
-            if(this.isCorrect) { this.score += 10; this.correctCount++; } 
-            else { this.wrongCount++; if(this.lives > 0) this.lives--; }
+
+            this.popupMessage = this.isCorrect
+                ? "Yeay!! Kamu benar +10 Score"
+                : "Kamu salah! -10 Score";
+
+            if(this.isCorrect) {
+
+                this.score += 10;
+                this.correctCount++;
+
+                const correctAudio = new Audio('/audio/correct.mp3');
+
+                correctAudio.play();
+
+            }
+
+            else {
+
+                this.wrongCount++;
+
+                if(this.lives > 0) {
+                    this.lives--;
+                }
+
+                const wrongAudio = new Audio('/audio/wrong.wav');
+
+                wrongAudio.play();
+            }
+
             this.showPopup = true;
+
             setTimeout(() => {
+
                 this.showPopup = false;
-                if(this.currentIndex < this.levels[this.currentLevel].length - 1) this.currentIndex++;
-                else this.showResult = true;
+
+                if(this.currentIndex < this.levels[this.currentLevel].length - 1) {
+
+                    this.currentIndex++;
+
+                } else {
+
+                    this.showResult = true;
+
+                    // suara tepuk tangan ketika hasil akhir muncul
+                    const applauseAudio = new Audio('/audio/tepuk_tangan.mp3');
+
+                    applauseAudio.play();
+
+                    setTimeout(() => {
+                        applauseAudio.pause();
+                        applauseAudio.currentTime = 0;
+                    }, 5000);
+                                        }
+
             }, 2000);
         },
         restartLevel() { this.currentIndex = 0; this.score = 0; this.correctCount = 0; this.wrongCount = 0; this.lives = 3; this.showResult = false; },
