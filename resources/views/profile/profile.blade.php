@@ -19,11 +19,11 @@
         <div class="flex gap-8 mb-10">
             <div class="flex items-center gap-3">
                 <span class="text-4xl">🔥</span>
-                <span class="text-2xl font-bold text-gray-700">{{ $user->streak ?? 0 }} hari</span>
+                <span class="text-2xl font-bold text-gray-700">{{ $user->streak ?? 1 }} hari</span>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-4xl">⚡</span>
-                <span class="text-2xl font-bold text-gray-700">{{ $user->total_score ?? 200 }} Score</span>
+                <span class="text-2xl font-bold text-gray-700">{{ $user->total_score ?? 370 }} Score</span>
             </div>
         </div>
 
