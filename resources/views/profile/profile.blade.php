@@ -39,19 +39,19 @@
             <div class="border-2 border-gray-200 rounded-3xl p-6 text-center bg-gray-50">
                 <h3 class="text-2xl font-bold text-gray-400 mb-4">Kelas 4</h3>
                 <div class="text-5xl mb-4">📚</div>
-                <p class="text-2xl font-bold text-gray-400">Terkunci</p>
+                <p class="text-2xl font-bold text-gray-400">0 Score</p>
             </div>
 
             <div class="border-2 border-gray-200 rounded-3xl p-6 text-center bg-gray-50">
                 <h3 class="text-2xl font-bold text-gray-400 mb-4">Kelas 5</h3>
                 <div class="text-5xl mb-4">💬</div>
-                <p class="text-2xl font-bold text-gray-400">Terkunci</p>
+                <p class="text-2xl font-bold text-gray-400">0 Score</p>
             </div>
 
             <div class="border-2 border-gray-200 rounded-3xl p-6 text-center bg-gray-50">
                 <h3 class="text-2xl font-bold text-gray-400 mb-4">Kelas 6</h3>
                 <div class="text-5xl mb-4">🔠</div>
-                <p class="text-2xl font-bold text-gray-400">Terkunci</p>
+                <p class="text-2xl font-bold text-gray-400">0 Score</p>
             </div>
         </div>
 

@@ -62,21 +62,6 @@
         </div>
     </section>
 
-    <nav class="flex justify-between items-center p-6 px-12">
-        <h1 class="text-3xl font-black text-[#5C5C8A]">EduFun!</h1>
-
-        <div class="flex items-center gap-4">
-            <a href="{{ route('login') }}"
-                class="flex items-center justify-center h-10 text-[#5C5C8A] font-bold hover:text-blue-500">
-                Login
-            </a>
-
-            <a href="{{ route('register') }}"
-                class="flex items-center justify-center h-10 px-6 bg-[#66B3FF] text-white rounded-full font-bold hover:bg-[#58a0e8]">
-                Sign Up
-            </a>
-        </div>
-    </nav>
 
     <section class="max-w-6xl mx-auto px-6 py-16 text-center">
         <h2 class="text-4xl font-bold text-[#5C5C8A] mb-12">Alur Belajar</h2>
