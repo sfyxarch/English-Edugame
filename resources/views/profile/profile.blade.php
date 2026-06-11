@@ -33,7 +33,7 @@
             <div class="border-4 border-[#FFB3B3] rounded-3xl p-6 text-center bg-white">
                 <h3 class="text-2xl font-bold text-[#FFB3B3] mb-4">Kelas 3</h3>
                 <div class="text-5xl mb-4">🥑</div>
-                <p class="text-2xl font-bold text-[#FFB3B3]">0 Score</p>
+                <p class="text-2xl font-bold text-[#FFB3B3]">370 Score</p>
             </div>
 
             <div class="border-2 border-gray-200 rounded-3xl p-6 text-center bg-gray-50">
